@@ -1,0 +1,30 @@
+{
+  "name": "infinite-agent",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "A platform for self-sustaining autonomous agents on Cloudflare",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "wrangler d1 execute infinite-agent-db --local --file=drizzle/0001_initial.sql",
+    "db:migrate:prod": "wrangler d1 execute infinite-agent-db --file=drizzle/0001_initial.sql"
+  },
+  "dependencies": {
+    "astro": "^5.0.0",
+    "@astrojs/cloudflare": "^12.0.0",
+    "@astrojs/tailwind": "^6.0.0",
+    "tailwindcss": "^4.0.0",
+    "drizzle-orm": "^0.38.0",
+    "nanoid": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "drizzle-kit": "^0.30.0",
+    "typescript": "^5.7.0",
+    "wrangler": "^3.100.0"
+  },
+  "packageManager": "pnpm@9.15.0"
+}

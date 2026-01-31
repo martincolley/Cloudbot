@@ -1,0 +1,89 @@
+---
+import Base from "./Base.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <div class="min-h-screen flex flex-col">
+    <!-- Navigation -->
+    <nav class="border-b border-gray-800 bg-gray-950/80 backdrop-blur-sm sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <a href="/" class="flex items-center gap-2">
+            <span class="text-2xl">&#x221E;</span>
+            <span class="font-semibold text-lg">Infinite Agent</span>
+          </a>
+          <div class="flex items-center gap-6">
+            <a href="/pricing" class="text-gray-400 hover:text-white transition-colors">
+              Pricing
+            </a>
+            <a href="/login" class="text-gray-400 hover:text-white transition-colors">
+              Log in
+            </a>
+            <a
+              href="/signup"
+              class="bg-orange-600 hover:bg-orange-500 text-white px-4 py-2 rounded-lg font-medium transition-colors"
+            >
+              Get Started
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main content -->
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800 py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div>
+            <h3 class="font-semibold mb-4">Product</h3>
+            <ul class="space-y-2 text-gray-400">
+              <li><a href="/#features" class="hover:text-white transition-colors">Features</a></li>
+              <li><a href="/pricing" class="hover:text-white transition-colors">Pricing</a></li>
+              <li><a href="/#use-cases" class="hover:text-white transition-colors">Use Cases</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-4">Resources</h3>
+            <ul class="space-y-2 text-gray-400">
+              <li><a href="/docs" class="hover:text-white transition-colors">Documentation</a></li>
+              <li><a href="/api" class="hover:text-white transition-colors">API Reference</a></li>
+              <li><a href="/blog" class="hover:text-white transition-colors">Blog</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-4">Company</h3>
+            <ul class="space-y-2 text-gray-400">
+              <li><a href="/about" class="hover:text-white transition-colors">About</a></li>
+              <li><a href="/privacy" class="hover:text-white transition-colors">Privacy</a></li>
+              <li><a href="/terms" class="hover:text-white transition-colors">Terms</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-4">Built With</h3>
+            <ul class="space-y-2 text-gray-400">
+              <li>Cloudflare Workers</li>
+              <li>Durable Objects</li>
+              <li>Astro</li>
+              <li>AI Gateway</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-12 pt-8 border-t border-gray-800 text-center text-gray-500">
+          <p>&copy; {new Date().getFullYear()} Infinite Agent. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+</Base>

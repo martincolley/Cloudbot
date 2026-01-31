@@ -1,0 +1,77 @@
+---
+import Base from "./Base.astro";
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<Base title={title}>
+  <div class="min-h-screen flex">
+    <!-- Sidebar -->
+    <aside class="w-64 border-r border-gray-800 bg-gray-900 flex flex-col">
+      <div class="p-4 border-b border-gray-800">
+        <a href="/dashboard" class="flex items-center gap-2">
+          <span class="text-2xl">&#x221E;</span>
+          <span class="font-semibold">Infinite Agent</span>
+        </a>
+      </div>
+
+      <nav class="flex-1 p-4 space-y-1">
+        <a
+          href="/dashboard"
+          class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+          </svg>
+          My Agents
+        </a>
+        <a
+          href="/dashboard/new"
+          class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+          </svg>
+          New Agent
+        </a>
+      </nav>
+
+      <div class="p-4 border-t border-gray-800">
+        <form action="/api/auth/logout" method="POST">
+          <button
+            type="submit"
+            class="flex items-center gap-3 px-3 py-2 w-full rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition-colors"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+            Log out
+          </button>
+        </form>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <div class="flex-1 flex flex-col">
+      <header class="h-16 border-b border-gray-800 flex items-center px-6">
+        <h1 class="text-xl font-semibold">{title}</h1>
+      </header>
+      <main class="flex-1 p-6 overflow-auto">
+        <slot />
+      </main>
+    </div>
+  </div>
+</Base>
+
+<script>
+  // Handle logout form submission via fetch to properly clear cookies
+  document.querySelector('form[action="/api/auth/logout"]')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    await fetch('/api/auth/logout', { method: 'POST' });
+    window.location.href = '/login';
+  });
+</script>

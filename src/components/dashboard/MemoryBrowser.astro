@@ -1,0 +1,120 @@
+---
+interface Props {
+  agentId: string;
+}
+
+const { agentId } = Astro.props;
+---
+
+<div class="bg-gray-900 rounded-xl border border-gray-800 overflow-hidden">
+  <div class="px-4 py-3 border-b border-gray-800">
+    <div class="flex items-center gap-2">
+      <input
+        id="memory-prefix"
+        type="text"
+        value=""
+        placeholder="Filter by prefix (e.g., learnings/)"
+        class="flex-1 bg-gray-950 border border-gray-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-orange-500 transition-colors"
+      />
+      <button
+        id="memory-search"
+        class="bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-lg text-sm font-medium transition-colors"
+      >
+        Browse
+      </button>
+    </div>
+  </div>
+
+  <div class="grid md:grid-cols-2 h-96">
+    <!-- File list -->
+    <div class="border-r border-gray-800 overflow-y-auto">
+      <div id="memory-tree" class="p-4 space-y-1">
+        <div class="text-gray-500 text-sm">Click "Browse" to load memory objects...</div>
+      </div>
+    </div>
+
+    <!-- File content preview -->
+    <div class="overflow-y-auto bg-gray-950">
+      <pre id="memory-detail" class="p-4 text-xs text-gray-400 whitespace-pre-wrap">Select a memory object to view its contents.</pre>
+    </div>
+  </div>
+</div>
+
+<script define:vars={{ agentId }}>
+  const tree = document.getElementById("memory-tree");
+  const detail = document.getElementById("memory-detail");
+  const prefixInput = document.getElementById("memory-prefix");
+  const searchBtn = document.getElementById("memory-search");
+
+  async function browse(prefix) {
+    if (!tree) return;
+
+    tree.innerHTML = '<div class="text-gray-500 text-sm">Loading...</div>';
+
+    try {
+      const res = await fetch(`/api/agents/${agentId}/memory?prefix=${encodeURIComponent(prefix)}`);
+      const data = await res.json();
+
+      tree.innerHTML = "";
+
+      if (data.objects.length === 0) {
+        tree.innerHTML = '<div class="text-gray-500 text-sm">No objects found.</div>';
+        return;
+      }
+
+      // Group by type (first path segment)
+      const groups = {};
+      for (const obj of data.objects) {
+        const parts = obj.key.split("/");
+        const type = parts[0] || "root";
+        if (!groups[type]) groups[type] = [];
+        groups[type].push(obj);
+      }
+
+      for (const [type, objects] of Object.entries(groups)) {
+        // Type header
+        const header = document.createElement("div");
+        header.className = "text-gray-500 text-xs uppercase tracking-wide mb-2 mt-4 first:mt-0";
+        header.textContent = type;
+        tree.appendChild(header);
+
+        // Objects
+        for (const obj of objects) {
+          const row = document.createElement("div");
+          row.className = "flex items-center gap-2 py-2 px-3 rounded-lg hover:bg-gray-800 cursor-pointer transition-colors";
+          row.innerHTML = `
+            <span class="text-gray-400">&#x1F4C4;</span>
+            <span class="flex-1 truncate text-sm">${obj.key.split("/").pop()}</span>
+            <span class="text-gray-600 text-xs">${(obj.size / 1024).toFixed(1)}KB</span>
+          `;
+          row.addEventListener("click", () => viewObject(obj.key));
+          tree.appendChild(row);
+        }
+      }
+    } catch (e) {
+      tree.innerHTML = `<div class="text-red-400 text-sm">Error loading memory: ${e.message}</div>`;
+    }
+  }
+
+  async function viewObject(key) {
+    if (!detail) return;
+
+    detail.textContent = "Loading...";
+
+    try {
+      const res = await fetch(`/api/agents/${agentId}/memory?key=${encodeURIComponent(key)}`);
+      const data = await res.json();
+      detail.textContent = JSON.stringify(data, null, 2);
+    } catch (e) {
+      detail.textContent = `Error loading content: ${e.message}`;
+    }
+  }
+
+  searchBtn?.addEventListener("click", () => {
+    const prefix = (prefixInput as HTMLInputElement)?.value || "";
+    browse(prefix);
+  });
+
+  // Initial load
+  browse("");
+</script>

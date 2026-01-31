@@ -1,0 +1,222 @@
+---
+import Dashboard from "@/layouts/Dashboard.astro";
+
+const session = Astro.locals.session;
+if (!session) {
+  return Astro.redirect("/login");
+}
+---
+
+<Dashboard title="Create New Agent">
+  <div class="max-w-2xl">
+    <div class="mb-8">
+      <h2 class="text-2xl font-bold mb-2">Create a new agent</h2>
+      <p class="text-gray-400">
+        Define your agent's purpose and configuration. It will start working immediately.
+      </p>
+    </div>
+
+    <form id="create-agent-form" class="space-y-6">
+      <!-- Name -->
+      <div>
+        <label for="name" class="block text-sm font-medium mb-2">Agent Name</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          required
+          class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-orange-500 transition-colors"
+          placeholder="e.g., Research Assistant"
+        />
+      </div>
+
+      <!-- Purpose -->
+      <div>
+        <label for="purpose" class="block text-sm font-medium mb-2">Purpose</label>
+        <textarea
+          id="purpose"
+          name="purpose"
+          required
+          rows="3"
+          class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-orange-500 transition-colors"
+          placeholder="e.g., Monitor arxiv for papers about LLM reasoning and summarize the most interesting findings"
+        ></textarea>
+        <p class="text-gray-500 text-sm mt-1">
+          Be specific about what you want your agent to accomplish.
+        </p>
+      </div>
+
+      <!-- Template Presets -->
+      <div>
+        <label class="block text-sm font-medium mb-2">Quick Start Templates</label>
+        <div class="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            class="template-btn text-left bg-gray-900 border border-gray-700 rounded-lg p-3 hover:border-orange-500 transition-colors"
+            data-name="Research Monitor"
+            data-purpose="Monitor the web for new developments about [topic] and build a knowledge base of findings."
+          >
+            <div class="font-medium text-sm">Research Monitor</div>
+            <div class="text-gray-500 text-xs">Track topics across the web</div>
+          </button>
+          <button
+            type="button"
+            class="template-btn text-left bg-gray-900 border border-gray-700 rounded-lg p-3 hover:border-orange-500 transition-colors"
+            data-name="Content Curator"
+            data-purpose="Find, organize, and summarize the best content about [topic] from across the web."
+          >
+            <div class="font-medium text-sm">Content Curator</div>
+            <div class="text-gray-500 text-xs">Curate quality content</div>
+          </button>
+          <button
+            type="button"
+            class="template-btn text-left bg-gray-900 border border-gray-700 rounded-lg p-3 hover:border-orange-500 transition-colors"
+            data-name="Data Pipeline"
+            data-purpose="Collect data from [sources], process it, and maintain an updated dataset about [topic]."
+          >
+            <div class="font-medium text-sm">Data Pipeline</div>
+            <div class="text-gray-500 text-xs">Automate data collection</div>
+          </button>
+          <button
+            type="button"
+            class="template-btn text-left bg-gray-900 border border-gray-700 rounded-lg p-3 hover:border-orange-500 transition-colors"
+            data-name="Learning Agent"
+            data-purpose="Systematically learn everything about [topic], building from basics to advanced understanding."
+          >
+            <div class="font-medium text-sm">Learning Agent</div>
+            <div class="text-gray-500 text-xs">Build a knowledge base</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Model -->
+      <div>
+        <label for="model" class="block text-sm font-medium mb-2">Model</label>
+        <select
+          id="model"
+          name="model"
+          class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-orange-500 transition-colors"
+        >
+          <option value="gpt-4o">GPT-4o (OpenAI)</option>
+          <option value="claude-sonnet-4-20250514">Claude Sonnet (Anthropic)</option>
+          <option value="@cf/meta/llama-3.3-70b-instruct-fp8-fast">Llama 3.3 70B (Workers AI - Free)</option>
+        </select>
+      </div>
+
+      <!-- Advanced Options Toggle -->
+      <details class="border border-gray-800 rounded-lg">
+        <summary class="px-4 py-3 cursor-pointer text-gray-400 hover:text-white transition-colors">
+          Advanced Options
+        </summary>
+        <div class="p-4 pt-0 space-y-4">
+          <!-- System Prompt -->
+          <div>
+            <label for="systemPrompt" class="block text-sm font-medium mb-2">Custom System Prompt</label>
+            <textarea
+              id="systemPrompt"
+              name="systemPrompt"
+              rows="4"
+              class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-orange-500 transition-colors font-mono text-sm"
+              placeholder="Override the default system prompt..."
+            ></textarea>
+          </div>
+
+          <!-- Cycle Interval -->
+          <div>
+            <label for="alarmIntervalMs" class="block text-sm font-medium mb-2">Cycle Interval (seconds)</label>
+            <input
+              type="number"
+              id="alarmIntervalMs"
+              name="alarmIntervalMs"
+              min="10"
+              max="3600"
+              value="30"
+              class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-orange-500 transition-colors"
+            />
+            <p class="text-gray-500 text-sm mt-1">
+              How often the agent runs its think-act-remember cycle.
+            </p>
+          </div>
+
+          <!-- Notify Webhook -->
+          <div>
+            <label for="notifyWebhook" class="block text-sm font-medium mb-2">Notification Webhook (optional)</label>
+            <input
+              type="url"
+              id="notifyWebhook"
+              name="notifyWebhook"
+              class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-orange-500 transition-colors"
+              placeholder="https://your-webhook-url.com/notify"
+            />
+          </div>
+        </div>
+      </details>
+
+      <div id="error-message" class="text-red-400 text-sm hidden"></div>
+
+      <button
+        type="submit"
+        class="w-full bg-orange-600 hover:bg-orange-500 text-white py-3 rounded-lg font-medium transition-colors"
+      >
+        Create Agent
+      </button>
+    </form>
+  </div>
+</Dashboard>
+
+<script>
+  const form = document.getElementById('create-agent-form') as HTMLFormElement;
+  const errorDiv = document.getElementById('error-message') as HTMLDivElement;
+  const nameInput = document.getElementById('name') as HTMLInputElement;
+  const purposeInput = document.getElementById('purpose') as HTMLTextAreaElement;
+
+  // Template buttons
+  document.querySelectorAll('.template-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const name = btn.getAttribute('data-name');
+      const purpose = btn.getAttribute('data-purpose');
+      if (name) nameInput.value = name;
+      if (purpose) purposeInput.value = purpose;
+    });
+  });
+
+  // Form submission
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorDiv.classList.add('hidden');
+
+    const formData = new FormData(form);
+    const alarmIntervalMs = Number(formData.get('alarmIntervalMs')) * 1000;
+
+    const body = {
+      name: formData.get('name'),
+      purpose: formData.get('purpose'),
+      model: formData.get('model'),
+      systemPrompt: formData.get('systemPrompt') || undefined,
+      config: {
+        alarmIntervalMs,
+        notifyWebhook: formData.get('notifyWebhook') || undefined,
+      },
+    };
+
+    try {
+      const res = await fetch('/api/agents', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        window.location.href = `/dashboard/${data.agentId}`;
+      } else {
+        errorDiv.textContent = data.error || data.message || 'Failed to create agent';
+        errorDiv.classList.remove('hidden');
+      }
+    } catch {
+      errorDiv.textContent = 'An error occurred. Please try again.';
+      errorDiv.classList.remove('hidden');
+    }
+  });
+</script>

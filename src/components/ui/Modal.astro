@@ -1,0 +1,74 @@
+---
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<div
+  id={id}
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby={`${id}-title`}
+>
+  <div class="bg-gray-900 rounded-xl border border-gray-800 max-w-md w-full mx-4 shadow-xl">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-gray-800">
+      <h2 id={`${id}-title`} class="text-lg font-semibold">{title}</h2>
+      <button
+        type="button"
+        class="modal-close text-gray-400 hover:text-white transition-colors"
+        aria-label="Close"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="p-6">
+      <slot />
+    </div>
+  </div>
+</div>
+
+<script define:vars={{ id }}>
+  const modal = document.getElementById(id);
+  const closeButtons = modal?.querySelectorAll(".modal-close");
+
+  // Open modal function (can be called from other scripts)
+  window[`open${id.charAt(0).toUpperCase() + id.slice(1)}Modal`] = () => {
+    modal?.classList.remove("hidden");
+    modal?.classList.add("flex");
+    document.body.style.overflow = "hidden";
+  };
+
+  // Close modal function
+  window[`close${id.charAt(0).toUpperCase() + id.slice(1)}Modal`] = () => {
+    modal?.classList.add("hidden");
+    modal?.classList.remove("flex");
+    document.body.style.overflow = "";
+  };
+
+  // Close on button click
+  closeButtons?.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      window[`close${id.charAt(0).toUpperCase() + id.slice(1)}Modal`]();
+    });
+  });
+
+  // Close on backdrop click
+  modal?.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      window[`close${id.charAt(0).toUpperCase() + id.slice(1)}Modal`]();
+    }
+  });
+
+  // Close on Escape key
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal?.classList.contains("hidden")) {
+      window[`close${id.charAt(0).toUpperCase() + id.slice(1)}Modal`]();
+    }
+  });
+</script>

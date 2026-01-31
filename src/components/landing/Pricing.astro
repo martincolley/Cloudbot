@@ -1,0 +1,153 @@
+---
+// Pricing section for the landing page
+---
+
+<section id="pricing" class="py-24 px-4 bg-gray-900/50">
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">
+      Simple Pricing
+    </h2>
+    <p class="text-gray-400 text-center mb-16 max-w-2xl mx-auto">
+      Start free, scale when you need more agents or cycles.
+    </p>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Free -->
+      <div class="bg-gray-900 rounded-xl border border-gray-800 p-8">
+        <h3 class="text-lg font-semibold mb-2">Free</h3>
+        <div class="mb-6">
+          <span class="text-4xl font-bold">$0</span>
+          <span class="text-gray-400">/month</span>
+        </div>
+        <ul class="space-y-3 mb-8">
+          <li class="flex items-center gap-2 text-gray-300">
+            <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            1 agent
+          </li>
+          <li class="flex items-center gap-2 text-gray-300">
+            <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            50 cycles/day
+          </li>
+          <li class="flex items-center gap-2 text-gray-300">
+            <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            7 days memory retention
+          </li>
+          <li class="flex items-center gap-2 text-gray-500">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            No sandbox execution
+          </li>
+        </ul>
+        <a
+          href="/signup"
+          class="block text-center border border-gray-700 hover:border-gray-600 text-gray-300 px-6 py-3 rounded-lg font-medium transition-colors"
+        >
+          Get Started
+        </a>
+      </div>
+
+      <!-- Pro -->
+      <div class="bg-gray-900 rounded-xl border-2 border-orange-600 p-8 relative">
+        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-orange-600 text-white text-sm px-3 py-1 rounded-full">
+          Popular
+        </div>
+        <h3 class="text-lg font-semibold mb-2">Pro</h3>
+        <div class="mb-6">
+          <span class="text-4xl font-bold">$20</span>
+          <span class="text-gray-400">/month</span>
+        </div>
+        <ul class="space-y-3 mb-8">
+          <li class="flex items-center gap-2 text-gray-300">
+            <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            5 agents
+          </li>
+          <li class="flex items-center gap-2 text-gray-300">
+            <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            500 cycles/day
+          </li>
+          <li class="flex items-center gap-2 text-gray-300">
+            <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            30 days memory retention
+          </li>
+          <li class="flex items-center gap-2 text-gray-300">
+            <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            Sandbox code execution
+          </li>
+          <li class="flex items-center gap-2 text-gray-300">
+            <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            Webhook notifications
+          </li>
+        </ul>
+        <a
+          href="/signup?plan=pro"
+          class="block text-center bg-orange-600 hover:bg-orange-500 text-white px-6 py-3 rounded-lg font-medium transition-colors"
+        >
+          Start Pro Trial
+        </a>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="bg-gray-900 rounded-xl border border-gray-800 p-8">
+        <h3 class="text-lg font-semibold mb-2">Enterprise</h3>
+        <div class="mb-6">
+          <span class="text-4xl font-bold">Custom</span>
+        </div>
+        <ul class="space-y-3 mb-8">
+          <li class="flex items-center gap-2 text-gray-300">
+            <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            Unlimited agents
+          </li>
+          <li class="flex items-center gap-2 text-gray-300">
+            <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            Custom cycle limits
+          </li>
+          <li class="flex items-center gap-2 text-gray-300">
+            <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            90+ days retention
+          </li>
+          <li class="flex items-center gap-2 text-gray-300">
+            <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            Dedicated support
+          </li>
+          <li class="flex items-center gap-2 text-gray-300">
+            <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            Multi-tenant deployment
+          </li>
+        </ul>
+        <a
+          href="mailto:enterprise@infinite-agent.com"
+          class="block text-center border border-gray-700 hover:border-gray-600 text-gray-300 px-6 py-3 rounded-lg font-medium transition-colors"
+        >
+          Contact Sales
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

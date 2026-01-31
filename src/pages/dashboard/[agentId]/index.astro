@@ -1,0 +1,156 @@
+---
+import Dashboard from "@/layouts/Dashboard.astro";
+import AgentLogStream from "@/components/dashboard/AgentLogStream.astro";
+import { eq, and } from "drizzle-orm";
+import { db, agents } from "@/lib/db";
+import { getAgentStatus } from "@/lib/agent-client";
+
+const session = Astro.locals.session;
+if (!session) {
+  return Astro.redirect("/login");
+}
+
+const { agentId } = Astro.params;
+if (!agentId) {
+  return Astro.redirect("/dashboard");
+}
+
+const runtime = Astro.locals.runtime as { env: Env };
+const database = db(runtime.env.DB);
+
+const agent = await database.query.agents.findFirst({
+  where: and(eq(agents.id, agentId), eq(agents.userId, session.userId)),
+});
+
+if (!agent) {
+  return Astro.redirect("/dashboard");
+}
+
+// Get live status
+let liveStatus = null;
+try {
+  liveStatus = await getAgentStatus(agentId, runtime.env.AGENT_BRAIN);
+} catch (e) {
+  console.error("Failed to get live status:", e);
+}
+
+const config = agent.config ? JSON.parse(agent.config as string) : {};
+
+const statusColors: Record<string, string> = {
+  active: "bg-green-500",
+  paused: "bg-yellow-500",
+  dormant: "bg-purple-500",
+  error: "bg-red-500",
+  idle: "bg-gray-500",
+};
+
+const statusLabels: Record<string, string> = {
+  active: "Active",
+  paused: "Paused",
+  dormant: "Dormant",
+  error: "Error",
+  idle: "Idle",
+};
+
+const currentStatus = liveStatus?.state?.status || agent.status;
+---
+
+<Dashboard title={agent.name}>
+  <!-- Status Hero -->
+  <div class="bg-gray-900 rounded-xl border border-gray-800 p-6 mb-6">
+    <div class="flex items-start justify-between">
+      <div>
+        <div class="flex items-center gap-3 mb-2">
+          <span class={`w-3 h-3 rounded-full ${statusColors[currentStatus] || statusColors.idle}`}></span>
+          <span class="text-lg font-semibold">{statusLabels[currentStatus] || "Unknown"}</span>
+        </div>
+        <p class="text-gray-400 max-w-2xl">{agent.purpose}</p>
+      </div>
+      <div class="flex items-center gap-2">
+        {currentStatus === "active" ? (
+          <button
+            id="pause-btn"
+            class="px-4 py-2 bg-yellow-600 hover:bg-yellow-500 rounded-lg text-sm font-medium transition-colors"
+          >
+            Pause
+          </button>
+        ) : (
+          <button
+            id="wake-btn"
+            class="px-4 py-2 bg-green-600 hover:bg-green-500 rounded-lg text-sm font-medium transition-colors"
+          >
+            Wake
+          </button>
+        )}
+        <a
+          href={`/dashboard/${agentId}/settings`}
+          class="px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded-lg text-sm font-medium transition-colors"
+        >
+          Settings
+        </a>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-4 gap-4 mt-6 pt-6 border-t border-gray-800">
+      <div>
+        <div class="text-2xl font-bold">{liveStatus?.state?.cycle || agent.totalCycles || 0}</div>
+        <div class="text-gray-500 text-sm">Total Cycles</div>
+      </div>
+      <div>
+        <div class="text-2xl font-bold">{agent.totalTokens?.toLocaleString() || 0}</div>
+        <div class="text-gray-500 text-sm">Tokens Used</div>
+      </div>
+      <div>
+        <div class="text-2xl font-bold">{agent.model}</div>
+        <div class="text-gray-500 text-sm">Model</div>
+      </div>
+      <div>
+        <div class="text-2xl font-bold">{(config.alarmIntervalMs / 1000) || 30}s</div>
+        <div class="text-gray-500 text-sm">Cycle Interval</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="flex gap-4 mb-6 border-b border-gray-800">
+    <a
+      href={`/dashboard/${agentId}`}
+      class="px-4 py-3 border-b-2 border-orange-500 text-white font-medium"
+    >
+      Live Logs
+    </a>
+    <a
+      href={`/dashboard/${agentId}/memory`}
+      class="px-4 py-3 border-b-2 border-transparent text-gray-400 hover:text-white transition-colors"
+    >
+      Memory
+    </a>
+    <a
+      href={`/dashboard/${agentId}/settings`}
+      class="px-4 py-3 border-b-2 border-transparent text-gray-400 hover:text-white transition-colors"
+    >
+      Settings
+    </a>
+  </div>
+
+  <!-- Live Log Stream -->
+  <AgentLogStream agentId={agentId} initialLogs={liveStatus?.recentLog || []} />
+</Dashboard>
+
+<script define:vars={{ agentId }}>
+  // Wake/Pause buttons
+  document.getElementById('wake-btn')?.addEventListener('click', async () => {
+    const res = await fetch(`/api/agents/${agentId}/wake`, { method: 'POST' });
+    if (res.ok) {
+      window.location.reload();
+    }
+  });
+
+  document.getElementById('pause-btn')?.addEventListener('click', async () => {
+    const res = await fetch(`/api/agents/${agentId}/pause`, { method: 'POST' });
+    if (res.ok) {
+      window.location.reload();
+    }
+  });
+</script>

@@ -1,0 +1,70 @@
+---
+// Architecture diagram section for the landing page
+---
+
+<section class="py-24 px-4">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">
+      Built on Cloudflare
+    </h2>
+    <p class="text-gray-400 text-center mb-16 max-w-2xl mx-auto">
+      Infinite Agent leverages Cloudflare's edge infrastructure for truly autonomous,
+      scalable, and persistent agents.
+    </p>
+
+    <!-- Architecture Diagram -->
+    <div class="bg-gray-900 rounded-xl border border-gray-800 p-8 overflow-x-auto">
+      <pre class="text-xs md:text-sm font-mono text-gray-300 whitespace-pre">
+&#x250C;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2510;
+&#x2502;              <span class="text-orange-400">ASTRO (SSR on Workers)</span>                  &#x2502;
+&#x2502;  <span class="text-gray-500">Landing Page &#x2022; Auth &#x2022; Dashboard &#x2022; Agent Config</span>       &#x2502;
+&#x2514;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x252C;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x252C;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2518;
+           &#x2502; <span class="text-blue-400">API routes</span>               &#x2502; <span class="text-green-400">WebSocket</span>
+           &#x25BC;                           &#x25BC;
+&#x250C;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2510;
+&#x2502;            <span class="text-yellow-400">DURABLE OBJECT: AgentBrain</span>                  &#x2502;
+&#x2502;  <span class="text-gray-500">One instance per agent. Addressable by agentId.</span>       &#x2502;
+&#x2502;                                                           &#x2502;
+&#x2502;  &#x250C;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2510;  &#x250C;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2510;  &#x250C;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2510;     &#x2502;
+&#x2502;  &#x2502; <span class="text-purple-400">Transact.</span>  &#x2502;  &#x2502; <span class="text-cyan-400">alarm()</span>    &#x2502;  &#x2502; <span class="text-green-400">WebSocket</span>      &#x2502;     &#x2502;
+&#x2502;  &#x2502; <span class="text-purple-400">KV Storage</span> &#x2502;  &#x2502; <span class="text-cyan-400">self-sched</span> &#x2502;  &#x2502; <span class="text-green-400">hibernation</span>    &#x2502;     &#x2502;
+&#x2502;  &#x2502; <span class="text-gray-500">(memory)</span>   &#x2502;  &#x2502; <span class="text-gray-500">(the loop)</span> &#x2502;  &#x2502; <span class="text-gray-500">(dashboard)</span>    &#x2502;     &#x2502;
+&#x2502;  &#x2514;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2518;  &#x2514;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x252C;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2518;  &#x2514;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2518;     &#x2502;
+&#x2514;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x253C;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2518;
+                            &#x2502;
+           &#x250C;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x253C;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2510;
+           &#x25BC;              &#x25BC;              &#x25BC;
+   &#x250C;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2510; &#x250C;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2510; &#x250C;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2510;
+   &#x2502; <span class="text-orange-400">AI Gateway</span> &#x2502; &#x2502;   <span class="text-blue-400">R2</span>    &#x2502; &#x2502;  <span class="text-green-400">Sandbox</span>   &#x2502;
+   &#x2502; <span class="text-gray-500">(LLM calls,</span> &#x2502; &#x2502; <span class="text-gray-500">(deep</span>   &#x2502; &#x2502;  <span class="text-green-400">Worker</span>    &#x2502;
+   &#x2502; <span class="text-gray-500">cache,logs)</span> &#x2502; &#x2502; <span class="text-gray-500">memory)</span> &#x2502; &#x2502; <span class="text-gray-500">(code exec)</span>&#x2502;
+   &#x2514;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2518; &#x2514;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2518; &#x2514;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2518;
+
+   &#x250C;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2510;
+   &#x2502;         <span class="text-cyan-400">D1 (SQLite) &#x2014; Platform DB</span>         &#x2502;
+   &#x2502;  <span class="text-gray-500">Users &#x2022; Agents &#x2022; Billing &#x2022; Configs</span>       &#x2502;
+   &#x2514;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2518;
+      </pre>
+    </div>
+
+    <!-- Tech Stack -->
+    <div class="mt-12 grid md:grid-cols-4 gap-4">
+      <div class="bg-gray-900 rounded-lg border border-gray-800 p-4 text-center">
+        <div class="text-orange-400 font-semibold mb-1">Workers</div>
+        <div class="text-gray-500 text-sm">Edge compute</div>
+      </div>
+      <div class="bg-gray-900 rounded-lg border border-gray-800 p-4 text-center">
+        <div class="text-yellow-400 font-semibold mb-1">Durable Objects</div>
+        <div class="text-gray-500 text-sm">Stateful agents</div>
+      </div>
+      <div class="bg-gray-900 rounded-lg border border-gray-800 p-4 text-center">
+        <div class="text-blue-400 font-semibold mb-1">R2</div>
+        <div class="text-gray-500 text-sm">Persistent memory</div>
+      </div>
+      <div class="bg-gray-900 rounded-lg border border-gray-800 p-4 text-center">
+        <div class="text-cyan-400 font-semibold mb-1">D1</div>
+        <div class="text-gray-500 text-sm">Edge database</div>
+      </div>
+    </div>
+  </div>
+</section>

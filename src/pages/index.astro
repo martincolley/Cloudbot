@@ -1,0 +1,18 @@
+---
+import Marketing from "@/layouts/Marketing.astro";
+import Hero from "@/components/landing/Hero.astro";
+import HowItWorks from "@/components/landing/HowItWorks.astro";
+import UseCases from "@/components/landing/UseCases.astro";
+import Architecture from "@/components/landing/Architecture.astro";
+import Pricing from "@/components/landing/Pricing.astro";
+
+export const prerender = true;
+---
+
+<Marketing title="Launch AI Agents That Never Stop">
+  <Hero />
+  <HowItWorks />
+  <UseCases />
+  <Architecture />
+  <Pricing />
+</Marketing>

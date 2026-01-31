@@ -1,0 +1,62 @@
+---
+import Dashboard from "@/layouts/Dashboard.astro";
+import AgentCard from "@/components/dashboard/AgentCard.astro";
+import { eq } from "drizzle-orm";
+import { db, agents } from "@/lib/db";
+
+const session = Astro.locals.session;
+if (!session) {
+  return Astro.redirect("/login");
+}
+
+const runtime = Astro.locals.runtime as { env: Env };
+const database = db(runtime.env.DB);
+
+const userAgents = await database.query.agents.findMany({
+  where: eq(agents.userId, session.userId),
+  orderBy: (agents, { desc }) => [desc(agents.createdAt)],
+});
+---
+
+<Dashboard title="My Agents">
+  <div class="mb-6 flex items-center justify-between">
+    <p class="text-gray-400">
+      {userAgents.length === 0
+        ? "You don't have any agents yet."
+        : `You have ${userAgents.length} agent${userAgents.length > 1 ? "s" : ""}.`}
+    </p>
+    <a
+      href="/dashboard/new"
+      class="bg-orange-600 hover:bg-orange-500 text-white px-4 py-2 rounded-lg font-medium transition-colors flex items-center gap-2"
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+      </svg>
+      New Agent
+    </a>
+  </div>
+
+  {userAgents.length === 0 ? (
+    <div class="bg-gray-900 rounded-xl border border-gray-800 p-12 text-center">
+      <div class="w-16 h-16 bg-gray-800 rounded-full flex items-center justify-center mx-auto mb-4">
+        <span class="text-3xl">&#x221E;</span>
+      </div>
+      <h2 class="text-xl font-semibold mb-2">Create your first agent</h2>
+      <p class="text-gray-400 mb-6 max-w-md mx-auto">
+        Launch an autonomous AI agent that thinks, acts, learns, and remembers on its own.
+      </p>
+      <a
+        href="/dashboard/new"
+        class="inline-flex items-center gap-2 bg-orange-600 hover:bg-orange-500 text-white px-6 py-3 rounded-lg font-medium transition-colors"
+      >
+        Get Started
+      </a>
+    </div>
+  ) : (
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {userAgents.map((agent) => (
+        <AgentCard agent={agent} />
+      ))}
+    </div>
+  )}
+</Dashboard>

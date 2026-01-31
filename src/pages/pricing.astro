@@ -1,0 +1,16 @@
+---
+import Marketing from "@/layouts/Marketing.astro";
+import Pricing from "@/components/landing/Pricing.astro";
+
+export const prerender = true;
+---
+
+<Marketing title="Pricing" description="Simple, transparent pricing for autonomous AI agents.">
+  <div class="py-12 px-4 text-center">
+    <h1 class="text-4xl font-bold mb-4">Pricing</h1>
+    <p class="text-gray-400 max-w-2xl mx-auto">
+      Start free, scale as you grow. No hidden fees.
+    </p>
+  </div>
+  <Pricing />
+</Marketing>

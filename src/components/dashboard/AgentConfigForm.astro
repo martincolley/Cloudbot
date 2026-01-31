@@ -1,0 +1,191 @@
+---
+import type { Agent } from "@/lib/db/schema";
+
+interface Props {
+  agent: Agent;
+}
+
+const { agent } = Astro.props;
+const config = agent.config ? JSON.parse(agent.config as string) : {};
+---
+
+<form id="agent-config-form" class="space-y-6 bg-gray-900 rounded-xl border border-gray-800 p-6">
+  <!-- Name -->
+  <div>
+    <label for="name" class="block text-sm font-medium mb-2">Agent Name</label>
+    <input
+      type="text"
+      id="name"
+      name="name"
+      value={agent.name}
+      required
+      class="w-full bg-gray-950 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-orange-500 transition-colors"
+    />
+  </div>
+
+  <!-- Purpose -->
+  <div>
+    <label for="purpose" class="block text-sm font-medium mb-2">Purpose</label>
+    <textarea
+      id="purpose"
+      name="purpose"
+      rows="3"
+      required
+      class="w-full bg-gray-950 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-orange-500 transition-colors"
+    >{agent.purpose}</textarea>
+  </div>
+
+  <!-- Model -->
+  <div>
+    <label for="model" class="block text-sm font-medium mb-2">Model</label>
+    <select
+      id="model"
+      name="model"
+      class="w-full bg-gray-950 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-orange-500 transition-colors"
+    >
+      <option value="gpt-4o" selected={agent.model === "gpt-4o"}>GPT-4o (OpenAI)</option>
+      <option value="claude-sonnet-4-20250514" selected={agent.model === "claude-sonnet-4-20250514"}>Claude Sonnet (Anthropic)</option>
+      <option value="@cf/meta/llama-3.3-70b-instruct-fp8-fast" selected={agent.model?.includes("llama")}>Llama 3.3 70B (Workers AI - Free)</option>
+    </select>
+  </div>
+
+  <!-- Cycle Interval -->
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      <label for="alarmIntervalMs" class="block text-sm font-medium mb-2">Cycle Interval (seconds)</label>
+      <input
+        type="number"
+        id="alarmIntervalMs"
+        name="alarmIntervalMs"
+        value={Math.floor((config.alarmIntervalMs || 30000) / 1000)}
+        min="10"
+        max="3600"
+        class="w-full bg-gray-950 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-orange-500 transition-colors"
+      />
+    </div>
+    <div>
+      <label for="maxCyclesPerDay" class="block text-sm font-medium mb-2">Max Cycles/Day</label>
+      <input
+        type="number"
+        id="maxCyclesPerDay"
+        name="maxCyclesPerDay"
+        value={config.maxCyclesPerDay || 50}
+        min="1"
+        max="10000"
+        class="w-full bg-gray-950 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-orange-500 transition-colors"
+      />
+    </div>
+  </div>
+
+  <!-- Options -->
+  <div class="space-y-3">
+    <label class="flex items-center gap-3 cursor-pointer">
+      <input
+        type="checkbox"
+        name="allowSandbox"
+        checked={config.allowSandbox}
+        class="w-4 h-4 rounded border-gray-700 bg-gray-950 text-orange-500 focus:ring-orange-500"
+      />
+      <span class="text-sm">Allow sandbox code execution</span>
+    </label>
+    <label class="flex items-center gap-3 cursor-pointer">
+      <input
+        type="checkbox"
+        name="adaptiveScheduling"
+        checked={config.adaptiveScheduling}
+        class="w-4 h-4 rounded border-gray-700 bg-gray-950 text-orange-500 focus:ring-orange-500"
+      />
+      <span class="text-sm">Adaptive scheduling (agent controls timing)</span>
+    </label>
+  </div>
+
+  <!-- System Prompt -->
+  <details class="border border-gray-800 rounded-lg">
+    <summary class="px-4 py-3 cursor-pointer text-gray-400 hover:text-white transition-colors">
+      Custom System Prompt
+    </summary>
+    <div class="p-4 pt-0">
+      <textarea
+        id="systemPrompt"
+        name="systemPrompt"
+        rows="6"
+        class="w-full bg-gray-950 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-orange-500 transition-colors font-mono text-sm"
+        placeholder="Override the default system prompt..."
+      >{agent.systemPrompt || ""}</textarea>
+    </div>
+  </details>
+
+  <!-- Notification Webhook -->
+  <div>
+    <label for="notifyWebhook" class="block text-sm font-medium mb-2">Notification Webhook (optional)</label>
+    <input
+      type="url"
+      id="notifyWebhook"
+      name="notifyWebhook"
+      value={config.notifyWebhook || ""}
+      class="w-full bg-gray-950 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-orange-500 transition-colors"
+      placeholder="https://your-webhook-url.com/notify"
+    />
+  </div>
+
+  <div class="flex items-center gap-4">
+    <button
+      type="submit"
+      class="bg-orange-600 hover:bg-orange-500 text-white px-6 py-2 rounded-lg font-medium transition-colors"
+    >
+      Save Changes
+    </button>
+    <div id="form-status" class="text-sm hidden"></div>
+  </div>
+</form>
+
+<script define:vars={{ agentId: agent.id }}>
+  const form = document.getElementById("agent-config-form");
+  const status = document.getElementById("form-status");
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const fd = new FormData(form as HTMLFormElement);
+
+    const body = {
+      name: fd.get("name"),
+      purpose: fd.get("purpose"),
+      model: fd.get("model"),
+      systemPrompt: fd.get("systemPrompt") || null,
+      config: {
+        alarmIntervalMs: Number(fd.get("alarmIntervalMs")) * 1000,
+        maxCyclesPerDay: Number(fd.get("maxCyclesPerDay")),
+        allowSandbox: fd.has("allowSandbox"),
+        adaptiveScheduling: fd.has("adaptiveScheduling"),
+        notifyWebhook: fd.get("notifyWebhook") || undefined,
+      },
+    };
+
+    try {
+      const res = await fetch(`/api/agents/${agentId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+
+      if (status) {
+        status.classList.remove("hidden");
+        if (res.ok) {
+          status.textContent = "Saved successfully";
+          status.className = "text-sm text-green-400";
+        } else {
+          status.textContent = "Failed to save";
+          status.className = "text-sm text-red-400";
+        }
+        setTimeout(() => status.classList.add("hidden"), 3000);
+      }
+    } catch {
+      if (status) {
+        status.classList.remove("hidden");
+        status.textContent = "An error occurred";
+        status.className = "text-sm text-red-400";
+        setTimeout(() => status.classList.add("hidden"), 3000);
+      }
+    }
+  });
+</script>

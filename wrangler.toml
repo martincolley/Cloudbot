@@ -1,0 +1,38 @@
+name = "infinite-agent"
+compatibility_date = "2025-12-01"
+main = "dist/_worker.js"
+
+# ─── Durable Objects ──────────────────────────
+[durable_objects]
+bindings = [
+  { name = "AGENT_BRAIN", class_name = "AgentBrain" }
+]
+
+[[migrations]]
+tag = "v1"
+new_classes = ["AgentBrain"]
+
+# ─── R2 (Deep Memory) ────────────────────────
+[[r2_buckets]]
+binding = "MEMORY_BUCKET"
+bucket_name = "agent-deep-memory"
+
+# ─── D1 (Platform Database) ──────────────────
+[[d1_databases]]
+binding = "DB"
+database_name = "infinite-agent-db"
+database_id = "YOUR_DATABASE_ID"
+
+# ─── KV (Sessions) ───────────────────────────
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "YOUR_KV_NAMESPACE_ID"
+
+# ─── Environment Variables ────────────────────
+[vars]
+AI_GATEWAY_URL = "https://gateway.ai.cloudflare.com/v1/YOUR_ACCOUNT_ID/infinite-agent/openai/chat/completions"
+PUBLIC_APP_NAME = "Infinite Agent"
+
+# ─── Secrets (set via wrangler secret put) ────
+# AI_TOKEN        — OpenAI/Anthropic API key
+# SESSION_SECRET  — HMAC key for session tokens
